@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" font-family="IBM Plex Mono, monospace">
+  <title>LOOPE: a learned order for flattening image patches before sinusoidal positional embedding</title>
+  <!-- 5x5 patch grid -->
+  <g fill="#eceef0" stroke="#c4c9ce" stroke-width="1">
+    <rect x="16" y="22" width="20" height="20"/><rect x="36" y="22" width="20" height="20"/><rect x="56" y="22" width="20" height="20"/><rect x="76" y="22" width="20" height="20"/><rect x="96" y="22" width="20" height="20"/>
+    <rect x="16" y="42" width="20" height="20"/><rect x="36" y="42" width="20" height="20"/><rect x="56" y="42" width="20" height="20"/><rect x="76" y="42" width="20" height="20"/><rect x="96" y="42" width="20" height="20"/>
+    <rect x="16" y="62" width="20" height="20"/><rect x="36" y="62" width="20" height="20"/><rect x="56" y="62" width="20" height="20"/><rect x="76" y="62" width="20" height="20"/><rect x="96" y="62" width="20" height="20"/>
+    <rect x="16" y="82" width="20" height="20"/><rect x="36" y="82" width="20" height="20"/><rect x="56" y="82" width="20" height="20"/><rect x="76" y="82" width="20" height="20"/><rect x="96" y="82" width="20" height="20"/>
+    <rect x="16" y="102" width="20" height="20"/><rect x="36" y="102" width="20" height="20"/><rect x="56" y="102" width="20" height="20"/><rect x="76" y="102" width="20" height="20"/><rect x="96" y="102" width="20" height="20"/>
+  </g>
+  <!-- learned visiting order (non-raster) -->
+  <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 32 L46 32 L46 52 L26 52 L26 72 L26 92" stroke="#0c7a64"/>
+    <path d="M26 92 L26 112 L46 112 L46 92 L46 72 L66 72" stroke="#3f7a5c"/>
+    <path d="M66 72 L66 52 L66 32 L86 32 L106 32 L106 52" stroke="#7a6a4a"/>
+    <path d="M106 52 L86 52 L86 72 L106 72 L106 92 L106 112" stroke="#b25a36"/>
+    <path d="M106 112 L86 112 L86 92 L66 92 L66 112" stroke="#d4502c"/>
+  </g>
+  <circle cx="26" cy="32" r="3.6" fill="#0c7a64"/>
+  <circle cx="66" cy="112" r="3.6" fill="#d4502c"/>
+  <text x="66" y="140" font-size="9" fill="#6b727b" text-anchor="middle">learned patch order</text>
+  <!-- sinusoidal frequencies -->
+  <g fill="none" stroke-width="1.6">
+    <path d="M140 40 C 150 28, 160 28, 170 40 S 190 52, 200 40 S 220 28, 228 36" stroke="#0c7a64"/>
+    <path d="M140 72 C 145 64, 150 64, 155 72 S 165 80, 170 72 S 180 64, 185 72 S 195 80, 200 72 S 210 64, 215 72 S 225 80, 228 74" stroke="#7a6a4a"/>
+    <path d="M140 104 C 142 98, 145 98, 147 104 S 152 110, 154 104 S 159 98, 161 104 S 166 110, 168 104 S 173 98, 175 104 S 180 110, 182 104 S 187 98, 189 104 S 194 110, 196 104 S 201 98, 203 104 S 208 110, 210 104 S 215 98, 217 104 S 222 110, 228 104" stroke="#d4502c"/>
+  </g>
+  <text x="184" y="140" font-size="9" fill="#6b727b" text-anchor="middle">sin / cos</text>
+</svg>

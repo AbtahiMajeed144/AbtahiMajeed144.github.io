@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" font-family="IBM Plex Mono, monospace">
+  <title>Mass-Share Accentuation: guidance vanishes at the recorded future</title>
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0c7a64"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa1a8"/></marker>
+  </defs>
+  <!-- current frame -->
+  <rect x="14" y="38" width="56" height="56" rx="6" fill="#eceef0" stroke="#9aa1a8" stroke-width="1.5"/>
+  <rect x="24" y="58" width="16" height="16" rx="3" fill="#9aa1a8"/>
+  <text x="42" y="110" font-size="10" fill="#6b727b" text-anchor="middle">now</text>
+  <!-- recorded future -->
+  <rect x="170" y="38" width="56" height="56" rx="6" fill="#e1efe9" stroke="#0c7a64" stroke-width="1.5"/>
+  <rect x="198" y="58" width="16" height="16" rx="3" fill="#0c7a64"/>
+  <text x="198" y="110" font-size="10" fill="#0c7a64" text-anchor="middle">future</text>
+  <!-- predictions -->
+  <g fill="#1c2026" opacity=".8">
+    <circle cx="112" cy="58" r="2.3"/><circle cx="121" cy="66" r="2.3"/><circle cx="109" cy="72" r="2.3"/>
+    <circle cx="118" cy="78" r="2.3"/><circle cx="126" cy="57" r="2.3"/><circle cx="104" cy="63" r="2.3"/>
+    <circle cx="128" cy="72" r="2.3"/><circle cx="114" cy="85" r="2.3"/>
+  </g>
+  <!-- transport to future -->
+  <path d="M134 66 C 148 58, 156 60, 164 64" fill="none" stroke="#0c7a64" stroke-width="2.2" marker-end="url(#a1)"/>
+  <!-- counterfactual destination: the current frame -->
+  <path d="M98 70 C 88 74, 82 72, 76 68" fill="none" stroke="#9aa1a8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#a2)"/>
+  <!-- mass share pie -->
+  <circle cx="117" cy="30" r="11" fill="#9aa1a8"/>
+  <path d="M117 30 L117 19 A11 11 0 1 1 107.5 35.5 Z" fill="#0c7a64"/>
+  <text x="117" y="12" font-size="8.5" fill="#6b727b" text-anchor="middle">mass share</text>
+  <!-- tagline -->
+  <text x="120" y="136" font-size="10" fill="#d4502c" text-anchor="middle">guidance → 0 at the target</text>
+</svg>
