@@ -10,8 +10,8 @@
     /* MapMyVisitors: the map at the bottom of the home page.
        mapmyvisitors.com -> create your widget -> in the code it gives you,
        copy the long value after "d=" (stop at the next "&"). */
-    mapmyvisitors: '',
-    mapShowCounts: false,      // true: print the visitor count and start date on the map
+    mapmyvisitors: 'I8pySeCYd3wUjsx3lu2rrhWJl4hFwlhOSb1YDLqzUXo',
+    mapType: 'tt',             // 'tt' = map + visitor count (your widget's choice), 'm' = count + start date, 'n' = map only
 
     /* Statcounter: a per-visit log (IP address, ISP or organisation, city,
        referring page, pages viewed, time on page, returning or new).
@@ -58,7 +58,7 @@
       var p = {
         d: CONFIG.mapmyvisitors,
         w: 'a',                                   // fill the card width
-        t: CONFIG.mapShowCounts ? 'm' : 'n',
+        t: CONFIG.mapType || 'n',
         co: dark ? '161a1d' : 'f3f1ea',           // ocean = card background
         cl: dark ? '3fc6a2' : '0c7a64',           // land = site accent
         ct: dark ? 'c6cbd0' : '3b424c'            // text
