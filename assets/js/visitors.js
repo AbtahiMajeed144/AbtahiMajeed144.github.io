@@ -17,8 +17,8 @@
        referring page, pages viewed, time on page, returning or new).
        statcounter.com -> add project -> "Default guide" install code:
        copy the numbers in  sc_project=...  and  sc_security="..."  */
-    statcounterProject: '',
-    statcounterSecurity: '',
+    statcounterProject: '13381651',
+    statcounterSecurity: '6c90f2d7',
 
     /* Google Analytics 4: aggregate reports (cities, devices, browsers,
        traffic sources, engagement time, real-time view).
@@ -60,7 +60,7 @@
         w: 'a',                                   // fill the card width
         t: CONFIG.mapType || 'n',
         co: dark ? '161a1d' : 'f3f1ea',           // ocean = card background
-        cl: dark ? '3fc6a2' : '0c7a64',           // land = site accent
+        cl: dark ? '2b6f5f' : '0c7a64',           // land = site accent (muted in dark mode)
         ct: dark ? 'c6cbd0' : '3b424c'            // text
       };
       var q = Object.keys(p).map(function (k) { return k + '=' + encodeURIComponent(p[k]); }).join('&');
