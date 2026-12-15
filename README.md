@@ -53,9 +53,18 @@ python -m http.server 8765
 | Jobs, collaborations, education, skills | `experience.html` |
 | Project cards | `projects.html` |
 | Olympiads, ICPC, competitions, service | `achievements.html` |
+| Competitive programming: rating chart, best rounds, timeline, contests, favourite problem, notebook | `competitive-programming.html` (charts: `assets/js/cp.js`, cone problem: `assets/js/cone.js`) |
 | Colours, fonts, layout | `assets/css/site.css` (the tokens at the top) |
 | Hero animation (noise → footballer) | `assets/js/hero.js` |
 | Paper thumbnails | `assets/img/pubs/*.svg` (swap in a PNG of a real figure if you prefer) |
+
+### Refresh the Codeforces data
+
+```bash
+python tools/build_cf_data.py   # rewrites assets/data/cf.json from the public Codeforces API
+```
+
+The rating and difficulty charts read that file. The stat tiles and best-round cards are plain HTML, so update those numbers by hand if they change.
 
 ### Common edits
 
