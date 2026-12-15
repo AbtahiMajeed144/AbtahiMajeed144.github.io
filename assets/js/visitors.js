@@ -107,11 +107,4 @@
     }
   }
 
-  /* ---- Footer disclosure, generated from what is actually loaded ---- */
-  var note = document.querySelector('.analytics-note');
-  if (note && used.length) {
-    var list = used.length > 1 ? used.slice(0, -1).join(', ') + ' and ' + used[used.length - 1] : used[0];
-    note.textContent = 'Visits are counted with ' + list + ' (approximate location, device, referring page).';
-    note.hidden = false;
-  }
 })();
