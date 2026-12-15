@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500;1,8..60,600&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=9">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -210,12 +210,22 @@
   <h2 id="problem-h">My favourite problem</h2>
   <div class="problem" id="cone-lab">
     <p class="problem-statement">Take a cone and slice it parallel to its base, leaving a frustum whose circular edges have radii <b>r₁</b> and <b>r₂</b> (both ≥ 0, not both 0) and height <b>h</b>. Pick two random points <b>A</b> and <b>B</b> on its slanted surface. Walk from A to B, but first circle the whole cone <b>N</b> times. You must stay on the slanted surface the whole time, so you cannot cross either circular edge. What is the shortest such route?</p>
-    <p class="chart-sub" style="margin-top:.6rem">It took me two days to find the solution. Change the shape, the points and N below and watch the shortest route update.</p>
+    <p class="chart-sub" style="margin-top:.6rem">It took me two days to find the solution. Try it yourself first: turn the cone, move the points and change N. Reveal the shortest route when you are ready.</p>
 
     <div class="lab">
       <div class="lab-views">
         <div class="lab-view"><span class="cap">3D · drag to rotate</span><canvas id="cone-3d" aria-label="3D view of the frustum with the shortest path from A to B"></canvas></div>
-        <div class="lab-view"><span class="cap">Unrolled surface</span><canvas id="cone-flat" aria-label="The slanted surface unrolled flat, one copy per turn, with the same path"></canvas></div>
+        <div class="lab-view"><span class="cap">Unrolled surface</span><canvas id="cone-flat" aria-label="The slanted surface unrolled flat, one copy per turn, with the same path"></canvas>
+          <div class="spoiler-cover" data-cover>
+            <p class="spoiler-title">Try it first</p>
+            <p>This view gives the trick away, so it stays hidden until you ask for it.</p>
+            <p class="spoiler-hint" data-hint hidden><b>Hint:</b> cut the slanted surface along a straight line from one edge to the other and lay it flat. What shape do you get, and what does circling the cone N times look like on that flat sheet?</p>
+            <div class="lab-actions">
+              <button type="button" class="btn" data-act="hint">Show a hint</button>
+              <button type="button" class="btn btn-primary" data-act="reveal" aria-expanded="false">Reveal the solution</button>
+            </div>
+          </div>
+        </div>
       </div>
       <form class="lab-controls" onsubmit="return false">
         <label>Top radius r₁ <output for="r1"></output><input type="range" name="r1" min="0" max="3" step="0.05"></label>
@@ -228,18 +238,19 @@
         <label>B: height on surface <output for="zb"></output><input type="range" name="zb" min="0" max="1" step="0.01"></label>
       </form>
       <div class="lab-actions">
+        <button type="button" class="btn btn-primary" data-act="reveal" aria-expanded="false">Reveal the solution</button>
         <button type="button" class="btn" data-act="random">Random A and B</button>
         <button type="button" class="btn" data-act="spin" aria-pressed="true">Pause rotation</button>
         <button type="button" class="btn" data-act="reset">Reset</button>
       </div>
-      <div class="lab-result" aria-live="polite">
+      <div class="lab-result" aria-live="polite" data-spoiler hidden>
         <p class="big"><span data-out="len">0</span><small>shortest length</small></p>
         <p>Going <b data-out="dir"></b>. The other direction would take <span data-out="alt"></span>.</p>
         <p data-out="mode"></p>
       </div>
     </div>
 
-    <div class="solution">
+    <div class="solution" data-spoiler hidden>
       <h3 style="font-size:1rem;font-weight:600;color:var(--text)">How it works</h3>
       <ol>
         <li><b>Unroll the surface.</b> The slanted surface of a frustum flattens into a ring sector, part of an annulus. Its inner and outer radii are the distances from the cone's apex to the two edges, and its angle is <code>Φ = 2π·|r₂ − r₁| / slant</code>.</li>
@@ -297,7 +308,7 @@
 <script src="assets/js/site.js?v=1" defer></script>
 <script src="assets/js/visitors.js?v=3" defer></script>
 <script src="assets/js/cp.js?v=1" defer></script>
-<script src="assets/js/cone.js?v=1" defer></script>
+<script src="assets/js/cone.js?v=2" defer></script>
 <noscript><div class="statcounter"><img class="statcounter" src="https://c.statcounter.com/13381651/0/6c90f2d7/1/" alt="" width="1" height="1" referrerpolicy="no-referrer-when-downgrade"></div></noscript>
 </body>
 </html>

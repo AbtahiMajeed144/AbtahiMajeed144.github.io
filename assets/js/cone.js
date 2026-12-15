@@ -116,6 +116,7 @@
 
   /* ---------------- 3D view ---------------- */
   var view = { yaw: -0.5, pitch: 0.38, dragging: false, spin: !reduceMotion };
+  var revealed = false;                                     // the route and the unrolled view stay hidden until asked for
   function draw3D(P, S) {
     var W = c3.width, H = c3.height, g = g3;
     g.clearRect(0, 0, W, H);
@@ -156,7 +157,7 @@
     var vis = smp.map(function (q) { return facing(q.th) > 0; });
     g.lineCap = 'round'; g.lineJoin = 'round';
     g.setLineDash([4 * dpr, 4 * dpr]); g.lineWidth = 1.6 * dpr;
-    for (var k = 1; k < n; k++) {
+    for (var k = 1; revealed && k < n; k++) {
       if (vis[k] && vis[k - 1]) continue;
       g.strokeStyle = rgba(C.text, 0.32);
       g.beginPath(); g.moveTo(P3[k - 1][0], P3[k - 1][1]); g.lineTo(P3[k][0], P3[k][1]); g.stroke();
@@ -188,7 +189,7 @@
 
     // visible part of the path, coloured from A (accent) to B (spark)
     g.lineWidth = 3 * dpr;
-    for (var m = 1; m < n; m++) {
+    for (var m = 1; revealed && m < n; m++) {
       if (!(vis[m] && vis[m - 1])) continue;
       g.strokeStyle = mix(C.accent, C.spark, m / n);
       g.beginPath(); g.moveTo(P3[m - 1][0], P3[m - 1][1]); g.lineTo(P3[m][0], P3[m][1]); g.stroke();
@@ -210,6 +211,7 @@
   function drawFlat(P, S) {
     var W = c2.width, H = c2.height, g = g2, b = S.best;
     g.clearRect(0, 0, W, H);
+    if (!revealed) return;
     var pad = 26 * dpr;
     g.lineCap = 'round'; g.lineJoin = 'round';
     if (b.cyl) {
@@ -325,6 +327,24 @@
   var spinBtn = root.querySelector('[data-act=spin]');
   function syncSpin() { spinBtn.setAttribute('aria-pressed', String(view.spin)); spinBtn.textContent = view.spin ? 'Pause rotation' : 'Rotate'; }
   spinBtn.addEventListener('click', function () { view.spin = !view.spin; syncSpin(); kick(); });
+
+  // reveal the solution / show a hint
+  var revealBtns = root.querySelectorAll('[data-act=reveal]');
+  function setRevealed(v) {
+    revealed = v;
+    root.querySelectorAll('[data-spoiler]').forEach(function (el) { el.hidden = !v; });
+    var cover = root.querySelector('[data-cover]'); if (cover) cover.hidden = v;
+    revealBtns.forEach(function (b) {
+      b.textContent = v ? 'Hide the solution' : 'Reveal the solution';
+      b.setAttribute('aria-expanded', String(v));
+    });
+    dirty = true; if (!raf) frame(performance.now());
+  }
+  revealBtns.forEach(function (b) { b.addEventListener('click', function () { setRevealed(!revealed); }); });
+  var hintBtn = root.querySelector('[data-act=hint]');
+  if (hintBtn) hintBtn.addEventListener('click', function () {
+    var h = root.querySelector('[data-hint]'); h.hidden = false; hintBtn.hidden = true;
+  });
 
   // drag to rotate
   var lx = 0, ly = 0;
