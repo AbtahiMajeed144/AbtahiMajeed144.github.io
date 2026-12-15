@@ -328,7 +328,7 @@
   function syncSpin() { spinBtn.setAttribute('aria-pressed', String(view.spin)); spinBtn.textContent = view.spin ? 'Pause rotation' : 'Rotate'; }
   spinBtn.addEventListener('click', function () { view.spin = !view.spin; syncSpin(); kick(); });
 
-  // reveal the solution / show a hint
+  // reveal the solution
   var revealBtns = root.querySelectorAll('[data-act=reveal]');
   function setRevealed(v) {
     revealed = v;
@@ -341,10 +341,6 @@
     dirty = true; if (!raf) frame(performance.now());
   }
   revealBtns.forEach(function (b) { b.addEventListener('click', function () { setRevealed(!revealed); }); });
-  var hintBtn = root.querySelector('[data-act=hint]');
-  if (hintBtn) hintBtn.addEventListener('click', function () {
-    var h = root.querySelector('[data-hint]'); h.hidden = false; hintBtn.hidden = true;
-  });
 
   // drag to rotate
   var lx = 0, ly = 0;
