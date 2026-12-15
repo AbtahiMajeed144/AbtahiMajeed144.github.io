@@ -48,6 +48,13 @@
     return s;
   }
 
+  /* Third-party scripts start only after the page has finished loading, so a slow
+     service (MapMyVisitors can take 20+ seconds) never holds up the page itself. */
+  function afterLoad(fn) {
+    if (document.readyState === 'complete') setTimeout(fn, 300);
+    else window.addEventListener('load', function () { setTimeout(fn, 300); });
+  }
+
   /* ---- Visitor map (only on pages that have #visitor-map) ---- */
   var box = document.getElementById('visitor-map');
   if (box) {
@@ -64,12 +71,25 @@
         ct: dark ? 'c6cbd0' : '3b424c'            // text
       };
       var q = Object.keys(p).map(function (k) { return k + '=' + encodeURIComponent(p[k]); }).join('&');
-      // the widget finds this exact id and draws the map right after the tag
-      var tag = document.createElement('script');
-      tag.id = 'mapmyvisitors';
-      tag.type = 'text/javascript';
-      tag.src = 'https://mapmyvisitors.com/map.js?' + q;
-      box.appendChild(tag);
+      var note = document.createElement('p');
+      note.className = 'map-placeholder';
+      note.textContent = 'Loading the visitor map…';
+      box.appendChild(note);
+      afterLoad(function () {
+        // the widget finds this exact id and draws the map right after the tag
+        var tag = document.createElement('script');
+        tag.id = 'mapmyvisitors';
+        tag.type = 'text/javascript';
+        tag.async = true;
+        tag.src = 'https://mapmyvisitors.com/map.js?' + q;
+        box.appendChild(tag);
+        var waited = 0, timer = setInterval(function () {
+          waited += 500;
+          if (box.querySelector('#mapmyvisitors-widget')) { note.remove(); clearInterval(timer); }
+          else if (waited === 12000) note.textContent = 'The map service is slow to respond right now. The map will appear here when it does.';
+          else if (waited >= 180000) clearInterval(timer);
+        }, 500);
+      });
       used.push('MapMyVisitors');
     } else if (isLocal) {
       section.hidden = false;
@@ -79,7 +99,7 @@
     }
   }
 
-  if (track) {
+  if (track) afterLoad(function () {
     /* ---- Statcounter (invisible counter) ---- */
     if (CONFIG.statcounterProject && CONFIG.statcounterSecurity) {
       window.sc_project = Number(CONFIG.statcounterProject);
@@ -105,6 +125,6 @@
       loadScript('https://www.clarity.ms/tag/' + encodeURIComponent(CONFIG.clarity));
       used.push('Microsoft Clarity');
     }
-  }
+  });
 
 })();
