@@ -126,7 +126,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 [data-theme="dark"] .theme-toggle .moon { display: block; }
 .nav-toggle { display: none; }
 
-@media (max-width: 980px) {
+@media (max-width: 1090px) {
   .nav-toggle { display: inline-grid; margin-left: auto; }
   .nav-links {
     position: absolute; top: 60px; left: 0; right: 0;

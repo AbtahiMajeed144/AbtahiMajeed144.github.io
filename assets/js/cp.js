@@ -203,7 +203,7 @@
     function src(p) { return 'assets/img/notebook/p-' + (p < 10 ? '0' : '') + p + '.jpg'; }
     function go(p) {
       page = Math.max(1, Math.min(total, p));
-      img.src = src(page); img.alt = 'Team notebook, page ' + page + ' of ' + total;
+      img.src = src(page); img.alt = 'Contest handbook, page ' + page + ' of ' + total;
       nb.querySelector('.nb-page').href = src(page);
       count.textContent = 'Page ' + page + ' of ' + total;
       var cur = null;

@@ -53,7 +53,7 @@ python -m http.server 8765
 | Jobs, collaborations, education, skills | `experience.html` |
 | Project cards | `projects.html` |
 | Olympiads, ICPC, competitions, service | `achievements.html` |
-| Competitive programming: rating chart, best rounds, timeline, contests, favourite problem, notebook | `competitive-programming.html` (charts: `assets/js/cp.js`, cone problem: `assets/js/cone.js`) |
+| Programming Contests page: rating chart, best rounds, timeline, contests, favourite problem, contest handbook | `competitive-programming.html` (charts: `assets/js/cp.js`, cone problem: `assets/js/cone.js`) |
 | Colours, fonts, layout | `assets/css/site.css` (the tokens at the top) |
 | Hero animation (noise → footballer) | `assets/js/hero.js` |
 | Paper thumbnails | `assets/img/pubs/*.svg` (swap in a PNG of a real figure if you prefer) |
