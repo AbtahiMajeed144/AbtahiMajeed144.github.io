@@ -65,27 +65,6 @@
   <div class="year-group">
     <p class="year-label">2026</p>
 
-    <article class="pub" id="pub-meddriftwm" data-tags="gen wm med">
-      <div class="pub-thumb"><img src="assets/img/pubs/meddriftwm.svg" alt="Diagram: a current tumor scan branches under two treatments into one-step predicted follow-up scans, helped by similar patients" loading="lazy"></div>
-      <div>
-        <h3>MedDriftWM: One-Step Medical World Models via Multi-Positive Drifting for Treatment Planning</h3>
-        <p class="pub-authors">Md Rifat Ur Rahman, <span class="me">Md Abtahi Majeed Chowdhury</span></p>
-        <p class="pub-venue"><span class="status status-review">Under review</span> 2026</p>
-        <p class="pub-tldr"><b>TL;DR</b>A 3D medical world model that predicts a patient's follow-up scan under each candidate treatment in one network pass. Each patient is seen under only one treatment, so we borrow the responses of similar patients who got the same treatment. That gives an outcome spread a risk-aware planner can actually use.</p>
-        <div class="pub-actions">
-          <button class="btn" data-toggle="abs-mdwm" aria-expanded="false" aria-controls="abs-mdwm">Abstract</button>
-          <button class="btn" data-toggle="bib-mdwm" aria-expanded="false" aria-controls="bib-mdwm">BibTeX</button>
-        </div>
-        <div class="pub-panel" id="abs-mdwm" hidden>Choosing a cancer treatment means comparing how a tumor would evolve under each option, yet a retrospective cohort records only one treatment and one follow-up scan per patient. Medical world models address this by generating follow-up images conditioned on a treatment and scoring them for outcome, but current models rely on multi-step diffusion, so each simulated follow-up costs tens to hundreds of network evaluations and limits how many treatments and samples a planner can afford. We present MedDriftWM, an action-conditioned 3D medical world model trained with generative modeling via drifting, which produces a follow-up scan in a single forward pass. Drifting estimates its training field from many data samples per condition, but in a world model each condition (history and treatment) is observed once, so prior drifting world models use a single positive. We show that this gives sample spread that carries no information about the true response spread, which makes risk-aware planning ill-posed. We therefore construct positives for conditions observed once by borrowing, for the tumor-change feature of each sample, the responses of comparable patients who received the same treatment, weighted by a kernel on their histories; its equilibrium is a Nadaraya–Watson estimate of the conditional response law, with an explicit bias–variance trade-off. We further characterize the bias that null-sample accentuation introduces at the correct answer, and give a planning regret bound in which one-step generation shrinks the Monte Carlo term by √T at equal compute, where T is the number of diffusion steps. On HCC-TACE-Seg and MU-Glioma-Post, MedDriftWM gives the lowest tumor error at the cost of a deterministic network (15–47× faster than a latent diffusion model), the most stable multi-visit rollouts, the best energy score of the response distribution, and the expected lipiodol difference between TACE regimens; on a semi-synthetic benchmark with known counterfactuals, it has the lowest counterfactual error and planning regret.</div>
-        <div class="pub-panel" id="bib-mdwm" hidden><pre id="bibtxt-mdwm">@unpublished{rahman2026meddriftwm,
-  title  = {MedDriftWM: One-Step Medical World Models via Multi-Positive Drifting for Treatment Planning},
-  author = {Rahman, Md Rifat Ur and Chowdhury, Md Abtahi Majeed},
-  note   = {Under review},
-  year   = {2026}
-}</pre><button class="btn bib-copy" data-copy="bibtxt-mdwm">Copy</button></div>
-      </div>
-    </article>
-
     <article class="pub" id="pub-msa" data-tags="gen wm">
       <div class="pub-thumb"><img src="assets/img/pubs/msa.svg" alt="Diagram: predictions transported toward the recorded future, with the current frame as a competing destination" loading="lazy"></div>
       <div>
@@ -106,6 +85,27 @@
   journal = {arXiv preprint arXiv:2611.24222},
   year    = {2026}
 }</pre><button class="btn bib-copy" data-copy="bibtxt-msa">Copy</button></div>
+      </div>
+    </article>
+
+    <article class="pub" id="pub-meddriftwm" data-tags="gen wm med">
+      <div class="pub-thumb"><img src="assets/img/pubs/meddriftwm.svg" alt="Diagram: a current tumor scan branches under two treatments into one-step predicted follow-up scans, helped by similar patients" loading="lazy"></div>
+      <div>
+        <h3>MedDriftWM: One-Step Medical World Models via Multi-Positive Drifting for Treatment Planning</h3>
+        <p class="pub-authors">Md Rifat Ur Rahman, <span class="me">Md Abtahi Majeed Chowdhury</span></p>
+        <p class="pub-venue"><span class="status status-review">Under review</span> 2026</p>
+        <p class="pub-tldr"><b>TL;DR</b>A 3D medical world model that predicts a patient's follow-up scan under each candidate treatment in one network pass. Each patient is seen under only one treatment, so we borrow the responses of similar patients who got the same treatment. That gives an outcome spread a risk-aware planner can actually use.</p>
+        <div class="pub-actions">
+          <button class="btn" data-toggle="abs-mdwm" aria-expanded="false" aria-controls="abs-mdwm">Abstract</button>
+          <button class="btn" data-toggle="bib-mdwm" aria-expanded="false" aria-controls="bib-mdwm">BibTeX</button>
+        </div>
+        <div class="pub-panel" id="abs-mdwm" hidden>Choosing a cancer treatment means comparing how a tumor would evolve under each option, yet a retrospective cohort records only one treatment and one follow-up scan per patient. Medical world models address this by generating follow-up images conditioned on a treatment and scoring them for outcome, but current models rely on multi-step diffusion, so each simulated follow-up costs tens to hundreds of network evaluations and limits how many treatments and samples a planner can afford. We present MedDriftWM, an action-conditioned 3D medical world model trained with generative modeling via drifting, which produces a follow-up scan in a single forward pass. Drifting estimates its training field from many data samples per condition, but in a world model each condition (history and treatment) is observed once, so prior drifting world models use a single positive. We show that this gives sample spread that carries no information about the true response spread, which makes risk-aware planning ill-posed. We therefore construct positives for conditions observed once by borrowing, for the tumor-change feature of each sample, the responses of comparable patients who received the same treatment, weighted by a kernel on their histories; its equilibrium is a Nadaraya–Watson estimate of the conditional response law, with an explicit bias–variance trade-off. We further characterize the bias that null-sample accentuation introduces at the correct answer, and give a planning regret bound in which one-step generation shrinks the Monte Carlo term by √T at equal compute, where T is the number of diffusion steps. On HCC-TACE-Seg and MU-Glioma-Post, MedDriftWM gives the lowest tumor error at the cost of a deterministic network (15–47× faster than a latent diffusion model), the most stable multi-visit rollouts, the best energy score of the response distribution, and the expected lipiodol difference between TACE regimens; on a semi-synthetic benchmark with known counterfactuals, it has the lowest counterfactual error and planning regret.</div>
+        <div class="pub-panel" id="bib-mdwm" hidden><pre id="bibtxt-mdwm">@unpublished{rahman2026meddriftwm,
+  title  = {MedDriftWM: One-Step Medical World Models via Multi-Positive Drifting for Treatment Planning},
+  author = {Rahman, Md Rifat Ur and Chowdhury, Md Abtahi Majeed},
+  note   = {Under review},
+  year   = {2026}
+}</pre><button class="btn bib-copy" data-copy="bibtxt-mdwm">Copy</button></div>
       </div>
     </article>
 
