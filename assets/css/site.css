@@ -407,6 +407,9 @@ a.chip:hover { color: var(--accent-strong); border-color: var(--accent); text-de
 .tl-date .now { color: var(--spark); }
 .tl-item h3 { font-size: 1.04rem; font-weight: 600; line-height: 1.35; }
 .tl-org { color: var(--text-mid); font-size: .92rem; margin-top: .1rem; }
+.tl-people { color: var(--text-mid); font-size: .88rem; margin-top: .15rem; }
+.tl-people span { font-family: var(--mono); font-size: .72rem; color: var(--text-light); letter-spacing: .02em; }
+.tl-people .sep { margin: 0 .35rem; font-family: inherit; }
 .tl-item ul { margin-top: .6rem; }
 .tl-item li { position: relative; padding-left: 1.05rem; margin-top: .4rem; color: var(--text-mid); font-size: .93rem; line-height: 1.58; }
 .tl-item li::before { content: ""; position: absolute; left: .1rem; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
