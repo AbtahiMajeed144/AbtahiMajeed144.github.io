@@ -89,6 +89,10 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
+/* professor names link to Google Scholar */
+a.prof { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+a.prof:hover { color: var(--accent-strong); text-decoration-color: var(--accent); }
+
 /* ---------- Top navigation ---------- */
 .site-nav {
   position: sticky; top: 0; z-index: 100;

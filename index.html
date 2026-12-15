@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500;1,8..60,600&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=13">
+<link rel="stylesheet" href="assets/css/site.css?v=14">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -180,7 +180,7 @@
 
     <section class="section prose" aria-labelledby="about-h">
       <h2 class="visually-hidden" id="about-h">About</h2>
-      <p>I'm Abtahi, a Research Assistant at BanglaEduAI (CSE, BUET) with a B.Sc. in EEE from <a href="https://www.buet.ac.bd/" target="_blank" rel="noopener">BUET</a>. I build <strong>fast, principled generative models</strong>: few-step schedulers (<a href="#pub-isplineflow">I-SplineFlow</a>), per-pixel motion trajectories (<a href="#pub-hermitevfi">HermiteVFI</a>), and one-step world models with optimal-transport action guidance (<a href="#pub-msa">MSA</a>). My first-author <a href="#pub-loope">LOOPE</a> appeared at <strong>CVPR 2026 Findings</strong>. Recent work is with co-authors at KAIST (Jaesik Choi, Minhyuk Sung).</p>
+      <p>I'm Abtahi, a Research Assistant at BanglaEduAI (CSE, BUET) with a B.Sc. in EEE from <a href="https://www.buet.ac.bd/" target="_blank" rel="noopener">BUET</a>. I build <strong>fast, principled generative models</strong>: few-step schedulers (<a href="#pub-isplineflow">I-SplineFlow</a>), per-pixel motion trajectories (<a href="#pub-hermitevfi">HermiteVFI</a>), and one-step world models with optimal-transport action guidance (<a href="#pub-msa">MSA</a>). My first-author <a href="#pub-loope">LOOPE</a> appeared at <strong>CVPR 2026 Findings</strong>. Recent work is with co-authors at KAIST (<a class="prof" href="https://scholar.google.com/citations?user=RqMLVzUAAAAJ" target="_blank" rel="noopener">Jaesik Choi</a>, <a class="prof" href="https://scholar.google.com/citations?user=PcIYMp4AAAAJ" target="_blank" rel="noopener">Minhyuk Sung</a>).</p>
       <p>For my PhD, I want to take these tools to <strong>applied vision</strong>: learning a person's physical skill from video and carrying it over to a humanoid in simulation or a learned world model, and generating <strong>long, controllable 2D/3D video</strong> that stays consistent over a whole story, with visual reasoning built into generation.</p>
       <p>I came to research through math olympiads and <a href="competitive-programming.html">competitive programming</a> (Codeforces Candidate Master, ICPC Asia West finalist), and I have spent time in industry on speech enhancement, TTS/ASR, and multimodal grading systems.</p>
     </section>
@@ -235,7 +235,7 @@
         <div class="pub-thumb"><img src="assets/img/pubs/msa.svg" alt="Diagram: predictions transported toward the recorded future, with the current frame as a competing destination" loading="lazy"></div>
         <div>
           <h3><a href="https://arxiv.org/abs/2611.24222" target="_blank" rel="noopener">Target-Consistent Action Guidance via Semi-Unbalanced Optimal Transport for Drifting World Models</a></h3>
-          <p class="pub-authors"><span class="me">Md Abtahi Majeed Chowdhury</span>*, Md Rifat Ur Rahman*, Md Sakib Hossain Shovon, Jaesik Choi, Minhyuk Sung</p>
+          <p class="pub-authors"><span class="me">Md Abtahi Majeed Chowdhury</span>*, Md Rifat Ur Rahman*, Md Sakib Hossain Shovon, <a class="prof" href="https://scholar.google.com/citations?user=RqMLVzUAAAAJ" target="_blank" rel="noopener">Jaesik Choi</a>, <a class="prof" href="https://scholar.google.com/citations?user=PcIYMp4AAAAJ" target="_blank" rel="noopener">Minhyuk Sung</a></p>
           <p class="pub-venue"><span class="status status-review">Under review</span> arXiv:2611.24222, 2026</p>
           <p class="pub-tldr"><b>TL;DR</b>One-step world models push predictions away from the current frame to follow actions, but the push does not stop at the right answer. We pose it as semi-relaxed optimal transport so the guidance vanishes at the recorded future, at no inference cost.</p>
           <div class="pub-actions">
@@ -258,7 +258,7 @@
         <div class="pub-thumb"><img src="assets/img/pubs/isplineflow.svg" alt="Plot: a learned monotone schedule curve with knots, above compactly supported spline bumps" loading="lazy"></div>
         <div>
           <h3><a href="https://arxiv.org/abs/2609.27963" target="_blank" rel="noopener">I-SplineFlow: Learning Monotone Spline Stochastic Interpolant Schedulers for Few-Step Generation</a></h3>
-          <p class="pub-authors">Md Sakib Hossain Shovon*, Md Rifat Ur Rahman*, <span class="me">Md Abtahi Majeed Chowdhury</span>*, Yunhong Min, Jaesik Choi, Minhyuk Sung</p>
+          <p class="pub-authors">Md Sakib Hossain Shovon*, Md Rifat Ur Rahman*, <span class="me">Md Abtahi Majeed Chowdhury</span>*, Yunhong Min, <a class="prof" href="https://scholar.google.com/citations?user=RqMLVzUAAAAJ" target="_blank" rel="noopener">Jaesik Choi</a>, <a class="prof" href="https://scholar.google.com/citations?user=PcIYMp4AAAAJ" target="_blank" rel="noopener">Minhyuk Sung</a></p>
           <p class="pub-venue"><span class="status status-preprint">Preprint</span> arXiv:2609.27963, 2026</p>
           <p class="pub-tldr"><b>TL;DR</b>Speed up pretrained diffusion and flow models by learning only the sampling schedule. Integrated monotone splines keep the schedule valid by construction and are far better conditioned than Bézier curves; training takes minutes.</p>
           <div class="pub-actions">
@@ -281,7 +281,7 @@
         <div class="pub-thumb"><img src="assets/img/pubs/hermitevfi.svg" alt="Diagram: a curved cubic Hermite path between two frames versus a dashed straight line" loading="lazy"></div>
         <div>
           <h3><a href="https://arxiv.org/abs/2611.34143" target="_blank" rel="noopener">Non-Linear Motion from Two Frames: Cubic Hermite Trajectories for Video Frame Interpolation</a></h3>
-          <p class="pub-authors">Md Rifat Ur Rahman*, <span class="me">Md Abtahi Majeed Chowdhury</span>*, Md Sakib Hossain Shovon*, Jaesik Choi, Mohammad Ali Moni</p>
+          <p class="pub-authors">Md Rifat Ur Rahman*, <span class="me">Md Abtahi Majeed Chowdhury</span>*, Md Sakib Hossain Shovon*, <a class="prof" href="https://scholar.google.com/citations?user=RqMLVzUAAAAJ" target="_blank" rel="noopener">Jaesik Choi</a>, <a class="prof" href="https://scholar.google.com/citations?user=JnwcUwkAAAAJ" target="_blank" rel="noopener">Mohammad Ali Moni</a></p>
           <p class="pub-venue"><span class="status status-review">Under review</span> IEEE Transactions on Image Processing · arXiv:2611.34143, 2026</p>
           <p class="pub-tldr"><b>TL;DR</b>Frame interpolation usually assumes straight-line motion. HermiteVFI gives each pixel one explicit cubic Hermite trajectory that keeps the measured endpoints exactly and bends in between, which helps most on non-uniform motion.</p>
           <div class="pub-actions">
